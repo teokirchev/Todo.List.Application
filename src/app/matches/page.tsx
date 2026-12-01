@@ -101,10 +101,6 @@ async function MatchesBody({ searchParams }: { searchParams: PageProps<"/matches
         </ol>
       )}
 
-      <p className="text-center text-xs text-zinc-400 dark:text-zinc-500">
-        Висша лига, Ла Лига и Шампионска лига. Резултатите излизат с малко закъснение. Данни: football-data.org
-      </p>
-
       <Link
         href="/"
         className="flex items-center justify-center gap-1.5 border-t border-zinc-100 pt-4 text-sm font-medium text-club-primary hover:underline dark:border-zinc-800 dark:text-club-accent"
