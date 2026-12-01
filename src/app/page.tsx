@@ -3,9 +3,10 @@ import Link from "next/link";
 import { ShowLoader } from "@/components/show-loader";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
-import { LogOut, Settings } from "lucide-react";
+import { CalendarDays, LogOut, Settings } from "lucide-react";
 import { signOut } from "@/app/actions";
 import { ClubCrest } from "@/components/club-emblem";
+import { NextMatch } from "@/components/next-match";
 import { TeamSync } from "@/components/team-sync";
 import { TeamText } from "@/components/team-text";
 import { TodoBoard } from "@/components/todo-board";
@@ -51,6 +52,10 @@ async function Board() {
     <>
       <TeamSync team={team} />
       <UserBar user={user} />
+      {/* Loads on its own, so the lists never wait for the football data. */}
+      <Suspense fallback={null}>
+        <NextMatch team={team} />
+      </Suspense>
       <TodoBoard initial={todos} />
     </>
   );
@@ -73,6 +78,16 @@ function UserBar({ user }: { user: User }) {
         <span className="hidden max-w-48 truncate text-sm font-medium underline-offset-4 hover:underline sm:inline">
           {user.name}
         </span>
+      </Link>
+      {/* The club's matches this week. */}
+      <Link
+        href="/matches"
+        aria-label="Мачове"
+        title="Мачове на отбора"
+        className="flex items-center gap-1.5 rounded-lg bg-black/20 px-2 py-1.5 text-sm font-medium ring-1 ring-white/20 transition hover:bg-black/30 sm:px-3"
+      >
+        <CalendarDays className="size-4" aria-hidden />
+        <span className="hidden sm:inline">Мачове</span>
       </Link>
       {/* Back to the profile page, where the club (theme) is chosen. */}
       <Link

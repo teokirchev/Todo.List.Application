@@ -56,6 +56,8 @@ export type Team = {
   patternSize?: number;
   /** The two symbols on the coloured band: "big" (wide, low symbols) or "compact" (default; tall symbols). */
   sideSymbols?: "big" | "compact";
+  /** The club's id at football-data.org, for its matches (src/lib/matches.ts). */
+  footballDataId: number;
 };
 
 export const DEFAULT_TEAM: TeamId = "arsenal";
@@ -63,6 +65,7 @@ export const DEFAULT_TEAM: TeamId = "arsenal";
 export const TEAMS: Team[] = [
   {
     id: "arsenal",
+    footballDataId: 57,
     name: "Арсенал",
     nickname: "The Gunners",
     founded: 1886,
@@ -81,6 +84,7 @@ export const TEAMS: Team[] = [
   },
   {
     id: "liverpool",
+    footballDataId: 64,
     name: "Ливърпул",
     nickname: "The Reds",
     founded: 1892,
@@ -95,6 +99,7 @@ export const TEAMS: Team[] = [
   },
   {
     id: "manutd",
+    footballDataId: 66,
     name: "Манчестър Юнайтед",
     nickname: "Red Devils",
     founded: 1878,
@@ -110,6 +115,7 @@ export const TEAMS: Team[] = [
   },
   {
     id: "chelsea",
+    footballDataId: 61,
     name: "Челси",
     nickname: "The Blues",
     founded: 1905,
@@ -124,6 +130,7 @@ export const TEAMS: Team[] = [
   },
   {
     id: "mancity",
+    footballDataId: 65,
     name: "Манчестър Сити",
     nickname: "The Citizens",
     founded: 1880,
@@ -139,6 +146,7 @@ export const TEAMS: Team[] = [
   },
   {
     id: "realmadrid",
+    footballDataId: 86,
     name: "Реал Мадрид",
     nickname: "Los Blancos",
     founded: 1902,
@@ -154,6 +162,7 @@ export const TEAMS: Team[] = [
   },
   {
     id: "barcelona",
+    footballDataId: 81,
     name: "Барселона",
     nickname: "Blaugrana",
     founded: 1899,
