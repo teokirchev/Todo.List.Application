@@ -45,8 +45,6 @@ export type Team = {
    * colour. Multi-coloured artwork would otherwise collapse into a flat blob.
    */
   symbolInColor?: boolean;
-  /** The background shows the symbol mirrored on the left; leave off for symbols with lettering. */
-  mirrorSymbol?: boolean;
   /**
    * Faint background pattern on the white area, tuned per team:
    * - patternTile: symbols packed edge to edge in tiles of this size (px), suits wide, low symbols;
@@ -54,8 +52,6 @@ export type Team = {
    */
   patternTile?: number;
   patternSize?: number;
-  /** The two symbols on the coloured band: "big" (wide, low symbols) or "compact" (default; tall symbols). */
-  sideSymbols?: "big" | "compact";
   /**
    * Photo of the stadium behind the coloured band at the top (instead of the diagonal stripes),
    * with the attribution its licence asks for (shown in the page footer).
@@ -83,9 +79,7 @@ export const TEAMS: Team[] = [
     crest: "/crest.svg",
     symbol: "/cannon.svg",
     cannonShot: true,
-    mirrorSymbol: true,
     patternTile: 96,
-    sideSymbols: "big",
     stadiumPhoto: {
       src: "/teams/arsenal/stadium.jpg",
       author: "Lloyd Morgan",
@@ -95,6 +89,12 @@ export const TEAMS: Team[] = [
   },
   {
     id: "liverpool",
+    stadiumPhoto: {
+      src: "/teams/liverpool/stadium.jpg",
+      author: "Yurificacion",
+      license: "CC BY-SA 4.0",
+      source: "https://commons.wikimedia.org/wiki/File:Anfield_stadium_(Liverpool)_panorama_view_from_main_stand.jpg",
+    },
     footballDataId: 64,
     name: "Ливърпул",
     nickname: "The Reds",
@@ -110,6 +110,12 @@ export const TEAMS: Team[] = [
   },
   {
     id: "manutd",
+    stadiumPhoto: {
+      src: "/teams/manutd/stadium.jpg",
+      author: "LiamUK",
+      license: "CC BY-SA 3.0",
+      source: "https://commons.wikimedia.org/wiki/File:Oldtraffordstadpano.jpg",
+    },
     footballDataId: 66,
     name: "Манчестър Юнайтед",
     nickname: "Red Devils",
@@ -122,10 +128,15 @@ export const TEAMS: Team[] = [
     colors: { primary: "#da291c", primaryDark: "#9e1b12", secondary: "#27272a", secondaryDark: "#0a0a0a", accent: "#fbe122" },
     crest: "/teams/manutd/crest.svg",
     symbol: "/teams/manutd/symbol.svg",
-    mirrorSymbol: true,
   },
   {
     id: "chelsea",
+    stadiumPhoto: {
+      src: "/teams/chelsea/stadium.jpg",
+      author: "Ank kumar",
+      license: "CC BY-SA 4.0",
+      source: "https://commons.wikimedia.org/wiki/File:Chelsea_Football_Club,_Stamford_Bridge_07.jpg",
+    },
     footballDataId: 61,
     name: "Челси",
     nickname: "The Blues",
@@ -141,6 +152,12 @@ export const TEAMS: Team[] = [
   },
   {
     id: "mancity",
+    stadiumPhoto: {
+      src: "/teams/mancity/stadium.jpg",
+      author: "Little Savage",
+      license: "CC BY-SA 4.0",
+      source: "https://commons.wikimedia.org/wiki/File:City_of_Manchester_Stadium,_October_2015_-_18.JPG",
+    },
     footballDataId: 65,
     name: "Манчестър Сити",
     nickname: "The Citizens",
@@ -157,6 +174,12 @@ export const TEAMS: Team[] = [
   },
   {
     id: "realmadrid",
+    stadiumPhoto: {
+      src: "/teams/realmadrid/stadium.jpg",
+      author: "Pablo Costa Tirado",
+      license: "CC BY-SA 3.0",
+      source: "https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernabeu_3_-_panoramio.jpg",
+    },
     footballDataId: 86,
     name: "Реал Мадрид",
     nickname: "Los Blancos",
@@ -173,6 +196,12 @@ export const TEAMS: Team[] = [
   },
   {
     id: "barcelona",
+    stadiumPhoto: {
+      src: "/teams/barcelona/stadium.jpg",
+      author: "Niels Elgaard Larsen",
+      license: "CC BY-SA 3.0",
+      source: "https://commons.wikimedia.org/wiki/File:CampNouPano2010.jpg",
+    },
     footballDataId: 81,
     name: "Барселона",
     nickname: "Blaugrana",
@@ -256,9 +285,7 @@ export function teamCss(): string {
         : `:root[data-team="${t.id}"] [data-team-text="${t.id}"]`;
     // The celebration's "shooter" is tuned to the cannon (muzzle position), so other teams skip it.
     const noShooter = t.cannonShot ? "" : `:root[data-team="${t.id}"] .cannon-shot-cannon{display:none}`;
-    // Mirroring would reverse lettering (e.g. "L.F.C."), so only symbols marked safe are flipped.
-    const noMirror = t.mirrorSymbol ? "" : `:root[data-team="${t.id}"] .team-symbol-mirror{scale:none}`;
-    // Each team shows one pattern style and one size of side symbols; the others are hidden.
+    // Each team shows one pattern style; the other is hidden.
     const scoped = (cls: string) =>
       t.id === DEFAULT_TEAM
         ? `:root:not([data-team]) .${cls}, :root[data-team="${t.id}"] .${cls}`
@@ -269,10 +296,9 @@ export function teamCss(): string {
       ? `${scoped("team-symbol")}{-webkit-mask-image:none;mask-image:none;background-color:transparent;background-image:var(--team-symbol);background-size:contain;background-position:center;background-repeat:no-repeat}` +
         `${scoped("team-pattern-grid .team-symbol")}{opacity:.16}`
       : "";
-    const hideSide = scoped(t.sideSymbols === "big" ? "team-side-compact" : "team-side-big");
     // The band shows either the stadium photo or, without one, the diagonal stripes.
     const hideBand = scoped(t.stadiumPhoto ? "team-stripes" : "team-stadium");
-    return `${selector}{${vars}}${textSelector}{display:inline}${noShooter}${noMirror}${hidePattern},${hideSide},${hideBand}{display:none}${inColor}`;
+    return `${selector}{${vars}}${textSelector}{display:inline}${noShooter}${hidePattern},${hideBand}{display:none}${inColor}`;
   });
   return `[data-team-text]{display:none}${rules.join("")}`;
 }

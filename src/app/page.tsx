@@ -18,11 +18,11 @@ export default function Home() {
   return (
     <main className="relative flex flex-1 flex-col items-center px-4 py-10 sm:py-12">
       <header className="mb-10 flex flex-col items-center gap-3 text-center text-white">
-        <ClubCrest className="h-28 w-auto drop-shadow-[0_10px_20px_rgb(0_0_0/0.35)]" />
+        <ClubCrest className="h-36 w-auto drop-shadow-[0_10px_20px_rgb(0_0_0/0.35)] sm:h-44" />
         <p className="font-display text-sm tracking-[0.35em] text-white/80 uppercase">
           <TeamText field="nickname" /> <span className="text-club-accent">·</span> Est. <TeamText field="founded" />
         </p>
-        <h1 className="font-display text-5xl font-bold tracking-wide uppercase drop-shadow sm:text-6xl">
+        <h1 className="font-display text-3xl font-bold tracking-wide uppercase drop-shadow sm:text-4xl">
           Задачи
         </h1>
         <p className="font-display text-lg tracking-wider text-white/85 italic">
