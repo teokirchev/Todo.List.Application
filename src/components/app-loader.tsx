@@ -21,7 +21,7 @@ export function AppLoader() {
 
 /**
  * Runs in <head>. Marks <html data-loaded> (which fades the loader out) after the window "load" event,
- * the web fonts and the team's crest and symbol images (from --team-crest / --team-symbol).
+ * the web fonts and the team's crest, symbol and stadium images (from --team-crest / --team-symbol / --team-stadium).
  * Gives up waiting after 10 s so a slow image can never lock the app.
  */
 export const LOADER_SCRIPT = `(function(){
@@ -31,7 +31,7 @@ setTimeout(hide,10000);
 function image(src){return new Promise(function(r){var i=new Image();i.onload=i.onerror=r;i.src=src;});}
 window.addEventListener("load",function(){
 var s=getComputedStyle(d),waits=[document.fonts?document.fonts.ready:null];
-["--team-crest","--team-symbol"].forEach(function(v){var m=/url\\(["']?([^"')]+)/.exec(s.getPropertyValue(v));if(m)waits.push(image(m[1]));});
+["--team-crest","--team-symbol","--team-stadium"].forEach(function(v){var m=/url\\(["']?([^"')]+)/.exec(s.getPropertyValue(v));if(m)waits.push(image(m[1]));});
 Promise.all(waits).then(hide,hide);
 });
 })()`;

@@ -5,7 +5,7 @@ import { Cannon, CannonPattern } from "@/components/club-emblem";
 import { TeamText } from "@/components/team-text";
 import { NavigationLoader } from "@/components/show-loader";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { TEAM_INIT_SCRIPT, teamCss } from "@/lib/teams";
+import { TEAM_INIT_SCRIPT, TEAMS, teamCss } from "@/lib/teams";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
@@ -66,7 +66,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <CannonPattern className="absolute inset-0 size-full text-club-accent/20 dark:text-club-accent/15" />
           <div className="absolute inset-x-0 top-0 h-120 bg-club-primary [clip-path:polygon(0_0,100%_0,100%_78%,0_100%)] sm:h-108">
             <div className="absolute inset-0 bg-linear-to-b from-club-primary to-club-primary-dark" />
-            <div className="absolute inset-0 bg-[repeating-linear-gradient(115deg,rgb(255_255_255/0.06)_0_22px,transparent_22px_44px)]" />
+            {/* Either the club's stadium photo, in its own colours with a light shade so the white text stays readable, or diagonal stripes (picked per team in src/lib/teams.ts). */}
+            <div className="team-stadium absolute inset-0 bg-cover [background-image:var(--team-stadium)] bg-position-[center_60%]" />
+            <div className="team-stadium absolute inset-0 bg-linear-to-b from-black/50 via-black/20 to-black/10" />
+            <div className="team-stripes absolute inset-0 bg-[repeating-linear-gradient(115deg,rgb(255_255_255/0.06)_0_22px,transparent_22px_44px)]" />
             {/* Two symbols on the band, in one of two sizes picked per team (sideSymbols in src/lib/teams.ts). */}
             {/* "big": wide, low symbols such as Arsenal's cannon. */}
             <Cannon className="team-side-big absolute -top-16 -right-20 w-md text-club-accent sm:right-[3%]" />
@@ -90,6 +93,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <span aria-hidden className="text-club-accent">★</span>
           <span>
             Est. <TeamText field="founded" />
+          </span>
+          {/* Attribution for the stadium photo of the active team (its licence asks for it). */}
+          <span className="basis-full text-center font-sans text-[10px] tracking-normal text-zinc-400 normal-case dark:text-zinc-500">
+            {TEAMS.filter((t) => t.stadiumPhoto).map((t) => (
+              <a key={t.id} data-team-text={t.id} href={t.stadiumPhoto!.source} target="_blank" rel="noreferrer" className="hover:underline">
+                Снимка на стадиона: {t.stadiumPhoto!.author}, {t.stadiumPhoto!.license}
+              </a>
+            ))}
           </span>
         </footer>
       </body>

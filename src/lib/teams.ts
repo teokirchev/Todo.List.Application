@@ -56,6 +56,11 @@ export type Team = {
   patternSize?: number;
   /** The two symbols on the coloured band: "big" (wide, low symbols) or "compact" (default; tall symbols). */
   sideSymbols?: "big" | "compact";
+  /**
+   * Photo of the stadium behind the coloured band at the top (instead of the diagonal stripes),
+   * with the attribution its licence asks for (shown in the page footer).
+   */
+  stadiumPhoto?: { src: string; author: string; license: string; source: string };
   /** The club's id at football-data.org, for its matches (src/lib/matches.ts). */
   footballDataId: number;
 };
@@ -81,6 +86,12 @@ export const TEAMS: Team[] = [
     mirrorSymbol: true,
     patternTile: 96,
     sideSymbols: "big",
+    stadiumPhoto: {
+      src: "/teams/arsenal/stadium.jpg",
+      author: "Lloyd Morgan",
+      license: "CC BY-SA 2.0",
+      source: "https://commons.wikimedia.org/wiki/File:Inside_the_Emirates_Stadium_-_Panorama.jpg",
+    },
   },
   {
     id: "liverpool",
@@ -234,6 +245,7 @@ export function teamCss(): string {
       `--team-accent:${c.accent}`,
       `--team-crest:url("${crestHref(t)}")`,
       `--team-symbol:url("${t.symbol ?? "/teams/football.svg"}")`,
+      `--team-stadium:${t.stadiumPhoto ? `url("${t.stadiumPhoto.src}")` : "none"}`,
       `--team-pattern-tile:${t.patternTile ?? 96}px`,
       // The generic football is small inside its square, so it gets a bigger box than tall symbols.
       `--team-pattern-size:${t.patternSize ?? (t.symbol ? 48 : 72)}px`,
@@ -258,7 +270,9 @@ export function teamCss(): string {
         `${scoped("team-pattern-grid .team-symbol")}{opacity:.16}`
       : "";
     const hideSide = scoped(t.sideSymbols === "big" ? "team-side-compact" : "team-side-big");
-    return `${selector}{${vars}}${textSelector}{display:inline}${noShooter}${noMirror}${hidePattern},${hideSide}{display:none}${inColor}`;
+    // The band shows either the stadium photo or, without one, the diagonal stripes.
+    const hideBand = scoped(t.stadiumPhoto ? "team-stripes" : "team-stadium");
+    return `${selector}{${vars}}${textSelector}{display:inline}${noShooter}${noMirror}${hidePattern},${hideSide},${hideBand}{display:none}${inColor}`;
   });
   return `[data-team-text]{display:none}${rules.join("")}`;
 }
